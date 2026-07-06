@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Neural Logic Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <h1>QUANTUM NEURAL LOGIC ENGINE <span class="sub-logo">// VISUAL FLOW</span></h1>
+            </div>
+            <div class="meta-stats">
+                <div>NODES: <span class="cyan-text" id="node-count">2,840</span> Active</div>
+                <div>TRAILS: <span class="cyan-text" id="trail-count">14,310</span> Flowing</div>
+                <div>RENDER: <span class="green-text" id="fps-counter">60 FPS</span></div>
+            </div>
+            <div class="header-buttons">
+                <button class="btn nav-btn active" data-target="control">CONTROL</button>
+                <button class="btn nav-btn" data-target="settings">SETTINGS</button>
+                <button class="btn nav-btn" data-target="networks">NETWORKS</button>
+                <span class="version-tag">QUANTUM_SIM_v2.1</span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <aside class="side-panel left-panel">
+                <div class="panel-tab active-tab" data-tab="ddems">DDEMS <span class="arrow">&gt;</span></div>
+                <div class="panel-tab" data-tab="vectors">VECTORS</div>
+                
+                <div class="toggle-container">
+                    <button class="toggle-btn engine-toggle active" id="btn-on">ON</button>
+                    <button class="toggle-btn engine-toggle" id="btn-off">OFF</button>
+                </div>
+
+                <div class="control-group">
+                    <h3>SLIDERS</h3>
+                    <div class="slider-item">
+                        <label>Grid Density <span class="slider-val" id="density-val-left">2.80</span></label>
+                        <input type="range" id="grid-density-left" min="1" max="5" step="0.1" value="2.8">
+                    </div>
+                    <div class="slider-item">
+                        <label>Warp Speed <span class="slider-val" id="warp-val-left">1.2ms</span></label>
+                        <input type="range" id="warp-speed-left" min="0.2" max="4" step="0.1" value="1.2">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>RENDER</h3>
+                    <div class="slider-item">
+                        <label>Comp <span class="slider-val" id="comp-val">85%</span></label>
+                        <input type="range" id="render-comp" min="0" max="100" value="85">
+                        <span class="status-subtext" id="comp-status">Active</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="slider-item">
+                        <label>Fixing <span class="slider-val" id="fixing-val">60 FPS</span></label>
+                        <input type="range" id="render-fixing" min="10" max="60" value="60">
+                        <span class="status-subtext">Target Rate</span>
+                    </div>
+                </div>
+                
+                <div class="panel-footer-tab" data-tab="dkdweb">DKDWEB <span class="arrow">&gt;</span></div>
+            </aside>
+
+            <section class="canvas-container">
+                <div class="canvas-header">
+                    <h2 id="network-title">QUANTUM FLOW NETWORK</h2>
+                    <span class="sig-val">SIG_VAL: <span class="cyan-text" id="sig-val-top">92%</span></span>
+                </div>
+                
+                <canvas id="flowCanvas"></canvas>
+
+                <div class="canvas-footer">
+                    <span>NODES LOCK: <span class="green-text" id="lock-status">LINKED</span></span>
+                    <span>SIG_VAL: <span class="cyan-text" id="sig-val-bottom">92%</span> &nbsp;&nbsp; LATENCY: <span class="cyan-text" id="latency-val">3.1ms</span></span>
+                </div>
+            </section>
+
+            <aside class="side-panel right-panel">
+                <div class="control-group box-style">
+                    <h3>SLIDERS</h3>
+                    <div class="slider-item">
+                        <label>Grid Density <span class="slider-val" id="density-val-right">2.80</span></label>
+                        <input type="range" id="grid-density-right" min="1" max="5" step="0.1" value="2.8">
+                    </div>
+                    <div class="slider-item">
+                        <label>Warp Speed <span class="slider-val" id="warp-val-right">1.2ms</span></label>
+                        <input type="range" id="warp-speed-right" min="0.2" max="4" step="0.1" value="1.2">
+                    </div>
+                    <div class="toggle-row">
+                        <span>Show Indicators</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-indicators" checked>
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group log-box">
+                    <h3>TERMINAL LOGS</h3>
+                    <div class="terminal-body" id="terminal-logs">
+                        <p class="cyan-text">INIT PIPELINE...</p>
+                        <p class="muted-text">SYSTEM READY.</p>
+                    </div>
+                </div>
+
+                <div class="control-group diagnostics-box">
+                    <h3>DIAGNOSTICS</h3>
+                    <div class="bar-chart" id="bar-chart"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
